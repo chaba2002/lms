@@ -1,0 +1,94 @@
+@extends('layouts.public')
+
+@section('content')
+<section class="py-5 bg-primary-lt">
+    <div class="container-xl py-3">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <h1 class="display-5 fw-bold mb-3">{{ config('lms.site.tagline') }}</h1>
+                <p class="lead text-secondary mb-4">
+                    Jifunze kwa kasi yako, kwa simu au kompyuta, kupitia video na maelezo ya hatua kwa hatua.
+                </p>
+                <form action="{{ route('courses.index') }}" method="GET" class="input-group input-group-lg mb-3" style="max-width: 32rem">
+                    <input type="search" name="q" class="form-control" placeholder="Unataka kujifunza nini?">
+                    <button class="btn btn-primary">Tafuta</button>
+                </form>
+                <a href="{{ route('courses.index') }}" class="btn btn-outline-primary">Tazama kozi zote</a>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block text-center">
+                <i class="ti ti-school text-primary" style="font-size: 9rem"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if($categories->isNotEmpty())
+    <section class="py-5">
+        <div class="container-xl">
+            <h2 class="mb-4">Makundi ya kozi</h2>
+            <div class="row g-3">
+                @foreach($categories as $category)
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <a href="{{ route('categories.show', $category) }}" class="card card-link card-link-pop h-100 text-decoration-none">
+                            <div class="card-body">
+                                <div class="fw-bold">{{ $category->name }}</div>
+                                <div class="text-secondary small">{{ $category->published_courses_count }} kozi</div>
+                            </div>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+@endif
+
+@if($featured->isNotEmpty())
+    <section class="py-4">
+        <div class="container-xl">
+            <h2 class="mb-4">Kozi zilizochaguliwa</h2>
+            <div class="row g-3">
+                @foreach($featured as $course)
+                    <div class="col-sm-6 col-lg-4"><x-course-card :course="$course" /></div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+@endif
+
+<section class="py-4">
+    <div class="container-xl">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">Kozi mpya</h2>
+            <a href="{{ route('courses.index') }}">Zote <i class="ti ti-arrow-right"></i></a>
+        </div>
+        @if($latest->isEmpty() && $featured->isEmpty())
+            <div class="card"><div class="card-body text-center text-secondary py-5">Kozi zinakuja hivi karibuni. Tembelea tena!</div></div>
+        @else
+            <div class="row g-3">
+                @foreach($latest as $course)
+                    <div class="col-sm-6 col-lg-4"><x-course-card :course="$course" /></div>
+                @endforeach
+            </div>
+        @endif
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container-xl">
+        <h2 class="text-center mb-4">Inafanyaje kazi?</h2>
+        <div class="row g-4 text-center">
+            @foreach([
+                ['user-plus', '1. Jisajili', 'Fungua akaunti kwa namba yako ya simu, ni bure.'],
+                ['search', '2. Chagua kozi', 'Tafuta kozi inayokufaa na uone mtaala wake kabla ya kujiunga.'],
+                ['player-play', '3. Jifunze', 'Tazama masomo wakati wowote, na uendelee pale ulipoishia.'],
+            ] as [$icon, $title, $text])
+                <div class="col-md-4">
+                    <span class="avatar avatar-xl bg-primary-lt text-primary mb-3"><i class="ti ti-{{ $icon }} fs-1"></i></span>
+                    <h3>{{ $title }}</h3>
+                    <p class="text-secondary">{{ $text }}</p>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endsection

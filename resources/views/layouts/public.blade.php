@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="sw">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@hasSection('title')@yield('title') | @endif{{ config('app.name') }}</title>
+    <meta name="description" content="@yield('meta_description', config('lms.site.tagline'))">
+    <meta property="og:site_name" content="{{ config('app.name') }}">
+    <meta property="og:title" content="@yield('title', config('app.name'))">
+    <meta property="og:description" content="@yield('meta_description', config('lms.site.tagline'))">
+    <meta property="og:url" content="{{ url()->current() }}">
+    @stack('meta')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<header class="navbar navbar-expand-md border-bottom d-print-none">
+    <div class="container-xl">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#public-menu" aria-controls="public-menu"
+                aria-expanded="false" aria-label="Menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <a href="{{ route('home') }}" class="navbar-brand fw-bold">{{ config('app.name') }}</a>
+
+        <div class="collapse navbar-collapse" id="public-menu">
+            <ul class="navbar-nav me-auto">
+                @foreach([
+                    ['home', 'Nyumbani', 'home'],
+                    ['courses.index', 'Kozi', 'courses.*'],
+                    ['pages.about', 'Kuhusu sisi', 'pages.about'],
+                    ['contact.show', 'Wasiliana', 'contact.*'],
+                ] as [$route, $label, $match])
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs($match) ? 'active' : '' }}"
+                           href="{{ route($route) }}">{{ $label }}</a>
+                    </li>
+                @endforeach
+            </ul>
+
+            <div class="d-flex gap-2 align-items-center">
+                @auth
+                    <a href="{{ route('dashboard') }}" class="btn btn-primary btn-sm">Dashboard</a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="btn btn-sm">Toka</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-sm">Ingia</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Jisajili</a>
+                @endauth
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="flex-fill">
+    @if(session()->hasAny(['status', 'warning', 'error']))
+        <div class="container-xl pt-3">@include('layouts.partials.alerts')</div>
+    @endif
+
+    @yield('content')
+</main>
+
+<footer class="footer footer-transparent border-top py-4 mt-5 d-print-none">
+    <div class="container-xl">
+        <div class="row g-4">
+            <div class="col-md-5">
+                <div class="fw-bold fs-3 mb-2">{{ config('app.name') }}</div>
+                <p class="text-secondary mb-0">{{ config('lms.site.tagline') }}</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="fw-medium mb-2">Viungo</div>
+                <ul class="list-unstyled mb-0">
+                    <li><a href="{{ route('courses.index') }}" class="text-secondary">Kozi zote</a></li>
+                    <li><a href="{{ route('pages.about') }}" class="text-secondary">Kuhusu sisi</a></li>
+                    <li><a href="{{ route('pages.terms') }}" class="text-secondary">Masharti ya matumizi</a></li>
+                    <li><a href="{{ route('pages.privacy') }}" class="text-secondary">Sera ya faragha</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4">
+                <div class="fw-medium mb-2">Wasiliana nasi</div>
+                <ul class="list-unstyled mb-0 text-secondary">
+                    @if(config('lms.site.contact_phone'))
+                        <li><i class="ti ti-phone me-1"></i>{{ config('lms.site.contact_phone') }}</li>
+                    @endif
+                    @if(config('lms.site.contact_email'))
+                        <li><i class="ti ti-mail me-1"></i>{{ config('lms.site.contact_email') }}</li>
+                    @endif
+                    @if(config('lms.site.address'))
+                        <li><i class="ti ti-map-pin me-1"></i>{{ config('lms.site.address') }}</li>
+                    @endif
+                    <li><a href="{{ route('contact.show') }}">Tuandikie ujumbe</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-secondary small mt-4">&copy; {{ date('Y') }} {{ config('app.name') }}. Haki zote zimehifadhiwa.</div>
+    </div>
+</footer>
+
+</body>
+</html>
