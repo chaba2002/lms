@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\ContactRequest;
 use App\Models\ContactMessage;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
 
@@ -20,7 +21,8 @@ class ContactController extends Controller
         $thanks = 'Asante! Tumepokea ujumbe wako, tutakujibu hivi karibuni.';
 
         // Honeypot: binadamu hajazi sehemu iliyofichwa; bot ndiyo hujaza
-        if (filled($request->input('website'))) {
+        if (filled($request->input('contact_extra'))) {
+            Log::warning('Honeypot imefyatuka', ['website' => $request->input('website')]);
             return redirect()->route('contact.show')->with('status', $thanks);
         }
 

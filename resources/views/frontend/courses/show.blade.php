@@ -108,6 +108,25 @@
                 <div class="card"><div class="card-body text-secondary">Mtaala utaongezwa hivi karibuni.</div></div>
             @endforelse
         </div>
+
+        @if($rating['count'] > 0)
+    <h2 class="mt-4 mb-3">Maoni ya wanafunzi</h2>
+    <div class="mb-3">
+        <span class="h1 me-2">{{ number_format($rating['avg'], 1) }}</span>
+        <span class="text-warning fs-3">★</span>
+        <span class="text-secondary">({{ $rating['count'] }} maoni)</span>
+    </div>
+    @foreach($reviews as $item)
+        <div class="card mb-2"><div class="card-body">
+            <div class="d-flex justify-content-between">
+                <strong>{{ $item->displayName() }}</strong>
+                <span class="text-warning">{{ str_repeat('★', $item->rating) }}<span class="text-secondary">{{ str_repeat('★', 5 - $item->rating) }}</span></span>
+            </div>
+            @if($item->comment)<p class="mb-0 mt-1">{{ $item->comment }}</p>@endif
+            <div class="small text-secondary mt-1">{{ $item->created_at->format('d/m/Y') }}</div>
+        </div></div>
+    @endforeach
+@endif
     </div>
 
     @if($related->isNotEmpty())

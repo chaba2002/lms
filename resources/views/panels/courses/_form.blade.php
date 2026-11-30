@@ -62,6 +62,18 @@
                     <x-form-input name="discount_price" type="number" min="0" label="Bei ya punguzo (TSh)"
                         :value="$course->discount_price" hint="Acha tupu kama hakuna punguzo." />
                 </div>
+                @if(auth()->user()->isAdmin())
+    <x-form-input name="affiliate_percent" type="number" step="0.01" min="0" max="90"
+                  label="Commission ya affiliate (%)" :value="$course->affiliate_percent" />
+    <small class="form-hint">Acha tupu = asilimia ya kawaida ({{ config('lms.affiliate.default_percent', 10) }}%). Weka 0 kuzima affiliate kwenye kozi hii.</small>
+@endif
+                <hr>
+                    <input type="hidden" name="certificate_enabled" value="0">
+                    <label class="form-check form-switch mb-0">
+                        <input type="checkbox" class="form-check-input" name="certificate_enabled" value="1"
+                            @checked(old('certificate_enabled', $course->exists ? $course->certificate_enabled : true))>
+                        <span class="form-check-label">Toa cheti baada ya kumaliza</span>
+                    </label>
             </div>
         </div>
 

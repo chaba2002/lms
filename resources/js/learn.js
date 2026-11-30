@@ -10,6 +10,7 @@ if (root) {
     const msg = document.getElementById('lesson-msg');
 
     let completed = root.dataset.completed === '1';
+    let needsReload = false;
 
     const request = async (url, method, body) => {
         const r = await fetch(url, {
@@ -43,13 +44,19 @@ if (root) {
         label.textContent = s.percent + '%';
     };
 
-    async function setCompleted(value) {
+    async function setCompleted(value, { reload = true } = {}) {
         msg.textContent = '';
         try {
             const summary = await request(completeUrl, value ? 'POST' : 'DELETE');
             completed = value;
             applySummary(summary);
             render();
+
+            if (reload) {
+                window.location.reload(); // fungua/funga masomo na mtihani kulingana na hali mpya
+            } else {
+                needsReload = true;
+            }
         } catch (e) {
             msg.textContent = e.message;
         }
@@ -89,14 +96,17 @@ if (root) {
 
                 if (!autoTried && duration && seconds / duration >= 0.9) {
                     autoTried = true;
-                    send(seconds).then(() => setCompleted(true));
+                    send(seconds).then(() => setCompleted(true, { reload: false }));
                 }
             });
 
             player.on('pause', () => player.getCurrentTime((s) => send(s)));
 
             player.on('ended', () => {
-                send(duration).then(() => { if (!completed) setCompleted(true); });
+                send(duration).then(() => {
+                    if (!completed) setCompleted(true);               // inapakia upya yenyewe
+                    else if (needsReload) window.location.reload();   // ilikamilika kiotomatiki mapema
+                });
             });
         }
     }

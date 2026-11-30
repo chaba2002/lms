@@ -5,9 +5,16 @@
     <div class="card-body">
         <h2 class="h2 text-center mb-2">Thibitisha namba ya simu</h2>
         <p class="text-center text-secondary">
-            Tumetuma namba ya tarakimu 6 kwenda <strong>+{{ auth()->user()->phone }}</strong>.
+            @if($smsError)
+                Hatukuweza kutuma namba ya uthibitisho kwenda <strong>+{{ auth()->user()->phone }}</strong>.
+            @else
+                Tumetuma namba ya tarakimu 6 kwenda <strong>+{{ auth()->user()->phone }}</strong>.
+            @endif
         </p>
 
+        @if($smsError)
+            <div class="alert alert-danger">{{ $smsError }} Tumia kitufe cha kutuma namba upya baada ya muda mfupi.</div>
+        @endif
         @if(session('status'))<div class="alert alert-success">{{ session('status') }}</div>@endif
 
         <form method="POST" action="{{ route('phone.verify.submit') }}" novalidate>

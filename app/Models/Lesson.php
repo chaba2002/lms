@@ -66,6 +66,13 @@ class Lesson extends Model
 
         return gmdate($this->video_duration >= 3600 ? 'H:i:s' : 'i:s', $this->video_duration);
     }
+    
+    public function quiz()
+    {
+        return $this->hasOne(Quiz::class)->where('is_published', true)->where('is_required', true)->latestOfMany();
+    }
+
+    public function quizzes() { return $this->hasMany(Quiz::class); }
 
     /** Vitu vinavyokosekana kabla somo halijachapishwa. */
     public function publishProblems(): array

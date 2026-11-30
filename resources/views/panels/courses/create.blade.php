@@ -8,7 +8,7 @@
 @section('content')
 <form method="POST" action="{{ route($prefix . '.courses.store') }}" enctype="multipart/form-data" novalidate>
     @csrf
-    @include('panel.courses._form')
+    @include('panels.courses._form')
     <div class="mt-3 text-end">
         <button class="btn btn-primary">Tengeneza kozi</button>
     </div>

@@ -12,7 +12,7 @@ class CourseBuilderController extends Controller
     {
         $this->authorize('update', $course);
 
-        return view('panel.courses.builder', [
+        return view('panels.courses.builder', [
             'course' => $course,
             'prefix' => $request->routeIs('admin.*') ? 'admin' : 'instructor',
         ]);

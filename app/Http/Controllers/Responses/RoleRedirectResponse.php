@@ -2,19 +2,23 @@
 
 namespace App\Http\Responses;
 
-use Illuminate\Http\JsonResponse;
-use Laravel\Fortify\Contracts\LoginResponse;
-use Laravel\Fortify\Contracts\RegisterResponse;
-use Laravel\Fortify\Contracts\TwoFactorLoginResponse;
+use Illuminate\Contracts\Support\Responsable;
 
-class RoleRedirectResponse implements LoginResponse, RegisterResponse, TwoFactorLoginResponse
+class RoleRedirectResponse implements Responsable
 {
     public function toResponse($request)
     {
-        if ($request->wantsJson()) {
-            return new JsonResponse('', 204);
+        $user = auth()->user();
+
+        // Angalia jukumu la mtumiaji na umpeleke sehemu husika
+        if ($user->hasRole(['admin', 'super-admin'])) {
+            return redirect()->route('admin.dashboard');
         }
 
-        return redirect()->intended($request->user()->homePath());
+        if ($user->hasRole('instructor')) {
+            return redirect()->route('instructor.dashboard');
+        }
+
+        return redirect()->route('student.dashboard');
     }
 }

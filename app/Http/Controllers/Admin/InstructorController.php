@@ -92,4 +92,14 @@ class InstructorController extends Controller
 
         return back()->with('status', 'Mwalimu amefutwa.');
     }
+
+        public function updateFee(Request $request, User $instructor)
+    {
+        $this->ensureInstructor($instructor);
+
+        $data = $request->validate(['platform_fee_percent' => ['required', 'numeric', 'between:0,100']]);
+        $instructor->forceFill($data)->save();
+
+        return back()->with('status', 'Asilimia imehifadhiwa. Inahusu mauzo mapya tu.');
+    }
 }

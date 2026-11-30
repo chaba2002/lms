@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Models\Enrollment;
+use App\Models\Course;
 use App\Services\ProgressService;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,12 @@ class DashboardController extends Controller
     public function index(Request $request, ProgressService $progress)
     {
         $user = $request->user();
+        $ownedIds = Enrollment::where('user_id', $request->user()->id)->pluck('course_id');
 
+        $suggested = Course::published()
+            ->whereNotIn('id', $ownedIds)
+            ->with(['category', 'media'])
+            ->latest()->limit(3)->get();
         $enrollments = Enrollment::active()
             ->where('user_id', $user->id)
             ->whereHas('course', fn ($q) => $q->whereIn('status', ['published', 'archived']))
@@ -30,6 +36,7 @@ class DashboardController extends Controller
 
         return view('student.dashboard', [
             'items' => $items->take(6),
+            'suggested' => $suggested,
             'continue' => $items->first(fn ($i) => $i['summary']['total'] > 0 && $i['summary']['percent'] < 100),
             'stats' => [
                 'total' => $items->count(),

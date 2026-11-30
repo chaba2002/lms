@@ -4,7 +4,7 @@
 @section('content')
 <div class="row g-3">
     <div class="col-lg-6">
-        <form method="POST" action="{{ route('student.profile.update') }}" class="card" novalidate>
+        <form method="POST" action="{{ route('account.update') }}" class="card" novalidate>
             @csrf
             @method('PUT')
             <div class="card-header"><h3 class="card-title">Taarifa binafsi</h3></div>
@@ -20,7 +20,7 @@
     </div>
 
     <div class="col-lg-6">
-        <form method="POST" action="{{ route('student.profile.password') }}" class="card" novalidate>
+        <form method="POST" action="{{ route('account.password') }}" class="card" novalidate>
             @csrf
             @method('PUT')
             <div class="card-header"><h3 class="card-title">Badilisha nenosiri</h3></div>

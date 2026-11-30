@@ -18,7 +18,9 @@ class MyCoursesController extends Controller
             ->whereHas('course')
             ->with('course.media')
             ->latest('updated_at')
-            ->get();
+            ->get()
+            ->sortBy(fn ($e) => $e->isActive() ? 0 : 1)   // zinazoendelea juu, zilizoisha chini
+            ->values();
 
         return view('student.courses.index', [
             'enrollments' => $enrollments,

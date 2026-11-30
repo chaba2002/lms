@@ -36,9 +36,28 @@ return [
     ],
 
     'bunny' => [
-    'library_id' => env('BUNNY_LIBRARY_ID'),
-    'api_key' => env('BUNNY_STREAM_API_KEY'),
-    'token_key' => env('BUNNY_TOKEN_AUTH_KEY'),
+        'library_id' => env('BUNNY_LIBRARY_ID'),
+        'api_key' => env('BUNNY_STREAM_API_KEY'),
+        'token_key' => env('BUNNY_TOKEN_AUTH_KEY'),
+    ],
+
+    'sms' => [
+        'driver' => env('SMS_DRIVER', 'log'),
+    ],
+
+    'beem' => [
+        'api_key' => env('BEEM_API_KEY'),
+        'secret_key' => env('BEEM_SECRET_KEY'),
+        'sender_id' => env('BEEM_SENDER_ID', 'Shitabrand'),
+        'url' => env('BEEM_SMS_URL', 'https://apisms.beem.africa/v1/send'),
+    ],
+
+    'clickpesa' => [
+        'base_url' => env('CLICKPESA_BASE_URL', 'https://api.clickpesa.com/third-parties'),
+        'client_id' => env('CLICKPESA_CLIENT_ID'),
+        'api_key' => env('CLICKPESA_API_KEY'),
+        'checksum_key' => env('CLICKPESA_CHECKSUM_KEY'),
+        'checksum_enabled' => env('CLICKPESA_CHECKSUM_ENABLED', true),
     ],
 
 ];

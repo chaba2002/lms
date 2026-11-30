@@ -1,14 +1,12 @@
 @extends('layouts.public')
 
 @section('content')
-<section class="py-5 bg-primary-lt">
+<section class="py-5 site-hero">
     <div class="container-xl py-3">
         <div class="row align-items-center g-4">
             <div class="col-lg-7">
                 <h1 class="display-5 fw-bold mb-3">{{ config('lms.site.tagline') }}</h1>
-                <p class="lead text-secondary mb-4">
-                    Jifunze kwa kasi yako, kwa simu au kompyuta, kupitia video na maelezo ya hatua kwa hatua.
-                </p>
+                <p class="lead text-secondary mb-4">{{ \App\Support\Site::get('hero_subtitle') }}</p>
                 <form action="{{ route('courses.index') }}" method="GET" class="input-group input-group-lg mb-3" style="max-width: 32rem">
                     <input type="search" name="q" class="form-control" placeholder="Unataka kujifunza nini?">
                     <button class="btn btn-primary">Tafuta</button>
@@ -78,14 +76,18 @@
         <h2 class="text-center mb-4">Inafanyaje kazi?</h2>
         <div class="row g-4 text-center">
             @foreach([
-                ['user-plus', '1. Jisajili', 'Fungua akaunti kwa namba yako ya simu, ni bure.'],
-                ['search', '2. Chagua kozi', 'Tafuta kozi inayokufaa na uone mtaala wake kabla ya kujiunga.'],
-                ['player-play', '3. Jifunze', 'Tazama masomo wakati wowote, na uendelee pale ulipoishia.'],
-            ] as [$icon, $title, $text])
+                ['user-plus', '1. Jisajili', 'Fungua akaunti kwa namba yako ya simu, ni bure.', route('register')],
+                ['search', '2. Chagua kozi', 'Tafuta kozi inayokufaa na uone mtaala wake kabla ya kujiunga.', route('courses.index')],
+                ['player-play', '3. Jifunze', 'Tazama masomo wakati wowote, na uendelee pale ulipoishia.', auth()->check() ? route('courses.index') : route('login')],
+            ] as [$icon, $title, $text, $url])
                 <div class="col-md-4">
-                    <span class="avatar avatar-xl bg-primary-lt text-primary mb-3"><i class="ti ti-{{ $icon }} fs-1"></i></span>
-                    <h3>{{ $title }}</h3>
-                    <p class="text-secondary">{{ $text }}</p>
+                    <a href="{{ $url }}" class="card card-link card-link-pop h-100 text-decoration-none">
+                        <div class="card-body py-4">
+                            <span class="avatar avatar-xl bg-primary-lt text-primary mb-3"><i class="ti ti-{{ $icon }} fs-1"></i></span>
+                            <h3 class="text-body">{{ $title }}</h3>
+                            <p class="text-secondary mb-0">{{ $text }}</p>
+                        </div>
+                    </a>
                 </div>
             @endforeach
         </div>

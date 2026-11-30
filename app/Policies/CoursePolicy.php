@@ -36,7 +36,9 @@ class CoursePolicy
 
     public function update(User $user, Course $course): bool
     {
-        return $user->can('edit courses') && $this->manages($user, $course);
+        return $user->can('edit courses')
+            && $this->manages($user, $course)
+            && ($user->isAdmin() || $course->status !== CourseStatus::PendingReview);
     }
 
     public function delete(User $user, Course $course): bool

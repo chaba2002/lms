@@ -4,17 +4,17 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
-use Laravel\Fortify\TwoFactorAuthenticatable;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Fortify\TwoFactorAuthenticatable;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, HasRoles, TwoFactorAuthenticatable;
+    use HasFactory, HasRoles, Notifiable, TwoFactorAuthenticatable;
 
     /**
      * The attributes that are mass assignable.
@@ -28,7 +28,7 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-     protected $hidden = [
+    protected $hidden = [
         'password', 'remember_token',
         'two_factor_secret', 'two_factor_recovery_codes',
     ];
@@ -47,7 +47,6 @@ class User extends Authenticatable
         ];
     }
 
-
     public function hasVerifiedPhone(): bool
     {
         return $this->phone_verified_at !== null;
@@ -55,23 +54,24 @@ class User extends Authenticatable
 
     public function homePath(): string
     {
-        if ($this->hasAnyRole(['super-admin', 'admin'])) return '/admin';
-        if ($this->hasRole('instructor')) return '/instructor';
-        if (! $this->hasVerifiedPhone()) return '/phone/verify';
-        return '/student';
+        return match (true) {
+            $this->isAdmin() => route('admin.dashboard'),
+            $this->hasRole('instructor') => route('instructor.dashboard'),
+            default => route('student.dashboard'),
+        };
     }
 
-        public function courses(): HasMany
+    public function courses(): HasMany
     {
         return $this->hasMany(Course::class, 'instructor_id');
     }
 
-        public function isAdmin(): bool
+    public function isAdmin(): bool
     {
         return $this->hasAnyRole(['super-admin', 'admin']);
     }
 
-        public function enrollments(): HasMany
+    public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);
     }

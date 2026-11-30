@@ -53,6 +53,11 @@ class CourseCatalogController extends Controller
             'course' => $course,
             'isPublic' => $isPublic,
             'modules' => $modules,
+            'reviews' => $course->reviews()->published()->with('user:id,name')->latest()->limit(10)->get(),
+            'rating' => [
+                'avg' => round((float) $course->reviews()->published()->avg('rating'), 1),
+                'count' => $course->reviews()->published()->count(),
+            ],
             'stats' => [
                 'lessons' => $lessons->count(),
                 'minutes' => (int) ceil($lessons->sum('video_duration') / 60),

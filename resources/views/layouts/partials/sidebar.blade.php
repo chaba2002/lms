@@ -37,6 +37,18 @@
                     </span>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="{{ route('home') }}">
+                        <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-world"></i></span>
+                        <span class="nav-link-title">Tazama tovuti</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('account.*') ? 'active' : '' }}" href="{{ route('account.edit') }}">
+                        <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-user-circle"></i></span>
+                        <span class="nav-link-title">Akaunti yangu</span>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('security') ? 'active' : '' }}" href="{{ route('security') }}">
                         <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-shield-lock"></i></span>
                         <span class="nav-link-title">Usalama (2FA)</span>

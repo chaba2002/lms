@@ -74,6 +74,13 @@
             </div>
         @endif
 
+        @if($playback)
+            <div class="ratio ratio-16x9 mb-3 bg-dark rounded">
+                <iframe src="{{ $playback }}" allowfullscreen
+                        allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture"></iframe>
+            </div>
+        @endif
+
         <div id="video-uploader"
              data-prepare-url="{{ route($prefix . '.courses.lessons.video.prepare', [$course, $lesson]) }}"
              data-status-url="{{ route($prefix . '.courses.lessons.video.status', [$course, $lesson]) }}"
@@ -111,7 +118,7 @@
             <div class="d-flex align-items-center gap-2 mb-2">
                 <i class="ti ti-file text-secondary"></i>
                 <div class="flex-fill">
-                    {{ $resource->title }}
+                    <a href="{{ route($prefix . '.courses.lessons.resources.download', [$course, $lesson, $resource]) }}">{{ $resource->title }}</a>
                     <span class="text-secondary small">({{ $resource->sizeLabel() }})</span>
                 </div>
                 <form method="POST" action="{{ route($prefix . '.courses.lessons.resources.destroy', [$course, $lesson, $resource]) }}"

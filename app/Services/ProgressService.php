@@ -69,7 +69,9 @@ class ProgressService
     /** Muhtasari wa kozi nyingi kwa maswali 2 tu ya database (hakuna N+1). */
     public function summaries(User $user, array $courseIds): array
     {
-        if (! $courseIds) return [];
+        if (! $courseIds) {
+            return [];
+        }
 
         $totals = Lesson::whereIn('course_id', $courseIds)
             ->where('is_published', true)
@@ -114,6 +116,9 @@ class ProgressService
             $enrollments->whereNull('completed_at')->update(['completed_at' => now()]);
         } else {
             $enrollments->whereNotNull('completed_at')->update(['completed_at' => null]);
+        }
+        if ($complete) {
+            app(CertificateService::class)->issueIfEligible($user, $course); // masomo 100%: angalia cheti
         }
 
         return $summary;

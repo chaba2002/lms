@@ -7,6 +7,7 @@ use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\LessonResource;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class LessonResourceController extends Controller
 {
@@ -38,7 +39,20 @@ class LessonResourceController extends Controller
         $this->authorize('update', $course);
 
         $resource->delete(); // faili linafutwa kupitia model event
-
+        abort_unless($lesson->course_id === $course->id, 404);
+        abort_unless($resource->lesson_id === $lesson->id, 404); // kwenye destroy na download tu
         return back()->with('status', 'Faili limefutwa.');
+        
+    }
+
+    public function download(Course $course, Lesson $lesson, LessonResource $resource)
+    {
+        $this->authorize('view', $course);
+
+        abort_unless(Storage::disk('local')->exists($resource->path), 404);
+        abort_unless($lesson->course_id === $course->id, 404);
+        abort_unless($resource->lesson_id === $lesson->id, 404); // kwenye destroy na download tu
+
+        return Storage::disk('local')->download($resource->path, $resource->original_name);
     }
 }

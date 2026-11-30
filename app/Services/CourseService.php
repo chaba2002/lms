@@ -66,6 +66,11 @@ class CourseService
     public function returnToDraft(Course $course): void
     {
         $this->ensureStatus($course, [CourseStatus::PendingReview, CourseStatus::Published, CourseStatus::Archived]);
+
+        if ($course->status !== CourseStatus::PendingReview && $course->enrollments()->exists()) {
+            throw new DomainException('Kozi hii ina wanafunzi. Itumie Archive badala ya kuirudisha kuwa rasimu.');
+        }
+
         $course->update(['status' => CourseStatus::Draft]);
     }
 

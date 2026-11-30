@@ -1,8 +1,14 @@
 <?php
 
+use App\Http\Middleware\EnsurePhoneIsVerified;
+use App\Http\Middleware\EnsureStaffHasTwoFactor;
+use App\Http\Middleware\EnsureUserIsActive;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Spatie\Permission\Middleware\PermissionMiddleware;
+use Spatie\Permission\Middleware\RoleMiddleware;
+use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -11,15 +17,17 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-    $middleware->alias([
-        'role' => \Spatie\Permission\Middleware\RoleMiddleware::class,
-        'permission' => \Spatie\Permission\Middleware\PermissionMiddleware::class,
-        'user.is.active' => \App\Http\Middleware\EnsureUserIsActive::class,
-        'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
-        '2fa.staff' => \App\Http\Middleware\EnsureStaffHasTwoFactor::class,
-        'phone.verified' => \App\Http\Middleware\EnsurePhoneIsVerified::class,
-    ]);
-})
+        $middleware->validateCsrfTokens(except: ['webhooks/*']);
+        $middleware->web(append: [\App\Http\Middleware\CaptureReferral::class]);
+        $middleware->alias([
+            'role' => RoleMiddleware::class,
+            'permission' => PermissionMiddleware::class,
+            'user.is.active' => EnsureUserIsActive::class,
+            'role_or_permission' => RoleOrPermissionMiddleware::class,
+            '2fa.staff' => EnsureStaffHasTwoFactor::class,
+            'phone.verified' => EnsurePhoneIsVerified::class,
+        ]);
+    })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
     })->create();

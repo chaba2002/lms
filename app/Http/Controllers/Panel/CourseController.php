@@ -49,7 +49,7 @@ class CourseController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return view('panel.courses.index', [
+        return view('panels.courses.index', [
             'courses' => $courses,
             'prefix' => $this->prefix(),
             'statuses' => CourseStatus::cases(),
@@ -61,12 +61,18 @@ class CourseController extends Controller
     {
         $this->authorize('create', Course::class);
 
-        return view('panel.courses.create', $this->formData($request, new Course));
+        return view('panels.courses.create', $this->formData($request, new Course));
     }
 
     public function store(CourseRequest $request)
     {
         $data = $request->validated();
+          if ($request->user()->isAdmin()) {
+        // admin anachagua mwalimu
+            } else {
+                $data['instructor_id'] = $request->user()->id;
+                unset($data['is_featured']);
+            }
         $data['instructor_id'] = $request->user()->isAdmin()
             ? $data['instructor_id']
             : $request->user()->id;
@@ -82,12 +88,22 @@ class CourseController extends Controller
     {
         $this->authorize('update', $course);
 
-        return view('panel.courses.edit', $this->formData($request, $course->load('media')));
+        return view('panels.courses.edit', $this->formData($request, $course->load('media')));
     }
 
     public function update(CourseRequest $request, Course $course)
     {
         $data = $request->validated();
+         if (! $request->user()->isAdmin())
+         {
+            unset($data['instructor_id'], $data['is_featured']);
+
+            // Bei inafungwa baada ya kozi kuondoka kwenye rasimu; admin pekee ndiye abadilishe
+            if ($course->status !== CourseStatus::Draft) 
+            {
+                unset($data['price'], $data['discount_price'], $data['is_free']);
+            }
+        }
 
         if (! $request->user()->isAdmin()) {
             unset($data['instructor_id']);

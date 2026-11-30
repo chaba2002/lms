@@ -13,8 +13,10 @@
                 @csrf
 
                 {{-- Honeypot: binadamu haoni sehemu hii --}}
-                <div style="position: absolute; left: -9999px" aria-hidden="true">
-                    <input type="text" name="website" tabindex="-1" autocomplete="off">
+                <div style="position:absolute; left:-9999px;" aria-hidden="true">
+                    <label>Acha tupu
+                        <input type="text" name="contact_extra" tabindex="-1" autocomplete="off">
+                    </label>
                 </div>
 
                 <div class="card-body">

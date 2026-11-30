@@ -48,4 +48,16 @@
         </div>
     @endforelse
 </div>
+
+@if($suggested->isNotEmpty())
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
+        <h3 class="mb-0">Kozi za kujiunga nazo</h3>
+        <a href="{{ route('courses.index') }}">Tazama zote <i class="ti ti-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+        @foreach($suggested as $course)
+            <div class="col-md-6 col-xl-4"><x-course-card :course="$course" /></div>
+        @endforeach
+    </div>
+@endif
 @endsection

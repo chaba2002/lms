@@ -1,14 +1,13 @@
 <?php
 
-namespace App\Http\Controllers\Student;
+namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
 use App\Support\PhoneNumber;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
-class ProfileController extends Controller
+class AccountController extends Controller
 {
     public function edit(Request $request)
     {
@@ -39,7 +38,7 @@ class ProfileController extends Controller
         ]);
 
         if ($phoneChanged) {
-            $user->phone_verified_at = null; // namba mpya lazima ithibitishwe tena
+            $user->phone_verified_at = null;
         }
 
         $user->save();
@@ -60,7 +59,7 @@ class ProfileController extends Controller
             'current_password.current_password' => 'Nenosiri la sasa si sahihi.',
         ]);
 
-        $request->user()->update(['password' => $request->password]); // cast ya 'hashed' inalihash
+        $request->user()->update(['password' => $request->password]);
 
         return back()->with('status', 'Nenosiri limebadilishwa.');
     }

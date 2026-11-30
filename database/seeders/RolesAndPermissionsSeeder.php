@@ -25,6 +25,9 @@ class RolesAndPermissionsSeeder extends Seeder
             'issue certificates',
             'view reports',
             'manage settings',
+            'confirm payments',
+            'moderate reviews',
+            'manage payouts',
             'manage categories',
             'manage messages',
         ];

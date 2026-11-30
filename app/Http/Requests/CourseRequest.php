@@ -4,7 +4,6 @@ namespace App\Http\Requests;
 
 use App\Enums\CourseLevel;
 use App\Models\Course;
-use App\Enums\CourseStatus;
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -22,7 +21,7 @@ class CourseRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        
+
         $free = $this->boolean('is_free');
 
         $this->merge([
@@ -30,6 +29,7 @@ class CourseRequest extends FormRequest
             'is_featured' => $this->boolean('is_featured'),
             'price' => $free ? 0 : $this->input('price'),
             'discount_price' => $free ? null : $this->input('discount_price'),
+            'certificate_enabled' => $this->boolean('certificate_enabled'),
             'duration_minutes' => $this->input('duration_minutes') ?: 0,
         ]);
     }
@@ -45,6 +45,7 @@ class CourseRequest extends FormRequest
             'price' => ['required', 'integer', $this->boolean('is_free') ? 'min:0' : 'min:1', 'max:100000000'],
             'discount_price' => ['nullable', 'integer', 'min:0', 'lt:price'],
             'level' => ['required', Rule::enum(CourseLevel::class)],
+            'certificate_enabled' => ['boolean'],
             'language' => ['required', Rule::in(['sw', 'en'])],
             'duration_minutes' => ['integer', 'min:0', 'max:100000'],
             'access_days' => ['nullable', 'integer', 'min:1', 'max:3650'],

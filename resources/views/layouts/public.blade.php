@@ -12,10 +12,11 @@
     <meta property="og:url" content="{{ url()->current() }}">
     @stack('meta')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+     @include('layouts.partials.theme')
 </head>
 <body class="d-flex flex-column min-vh-100">
 
-<header class="navbar navbar-expand-md border-bottom d-print-none">
+<header class="navbar navbar-expand-md site-header border-bottom d-print-none">
     <div class="container-xl">
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#public-menu" aria-controls="public-menu"
@@ -64,7 +65,7 @@
     @yield('content')
 </main>
 
-<footer class="footer footer-transparent border-top py-4 mt-5 d-print-none">
+<footer class="footer site-footer border-top py-4 mt-5 d-print-none">
     <div class="container-xl">
         <div class="row g-4">
             <div class="col-md-5">
@@ -76,6 +77,7 @@
                 <ul class="list-unstyled mb-0">
                     <li><a href="{{ route('courses.index') }}" class="text-secondary">Kozi zote</a></li>
                     <li><a href="{{ route('pages.about') }}" class="text-secondary">Kuhusu sisi</a></li>
+                    <li><a href="{{ route('certificates.verify') }}" class="text-secondary">Hakiki cheti</a></li>
                     <li><a href="{{ route('pages.terms') }}" class="text-secondary">Masharti ya matumizi</a></li>
                     <li><a href="{{ route('pages.privacy') }}" class="text-secondary">Sera ya faragha</a></li>
                 </ul>
@@ -99,6 +101,6 @@
         <div class="text-secondary small mt-4">&copy; {{ date('Y') }} {{ config('app.name') }}. Haki zote zimehifadhiwa.</div>
     </div>
 </footer>
-
+@stack('scripts')
 </body>
 </html>

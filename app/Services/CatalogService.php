@@ -27,7 +27,9 @@ class CatalogService
             ->withCount([
                 'lessons as lessons_count' => fn ($q) => $q->where('is_published', true),
                 'enrollments',
-            ]);
+                'reviews as reviews_count' => fn ($q) => $q->where('status', 'published'),
+            ])
+            ->withAvg(['reviews as reviews_avg_rating' => fn ($q) => $q->where('status', 'published')], 'rating');
     }
 
     /** Soma query string kwa usalama (ikiwa ni array au kitu kingine, rudisha tupu). */
@@ -49,7 +51,7 @@ class CatalogService
         $query = $this->base()
             ->when($category, fn ($qb) => $qb->where('category_id', $category->id))
             ->when($q !== '', function ($qb) use ($q) {
-                $like = '%' . addcslashes($q, '%_\\') . '%'; // usiruhusu wildcards za mtumiaji
+                $like = '%'.addcslashes($q, '%_\\').'%'; // usiruhusu wildcards za mtumiaji
                 $qb->where(fn ($w) => $w->where('title', 'like', $like)
                     ->orWhere('short_description', 'like', $like));
             })
@@ -59,8 +61,8 @@ class CatalogService
 
         match ($sort) {
             'popular' => $query->orderByDesc('enrollments_count')->orderByDesc('published_at'),
-            'price_asc' => $query->orderByRaw(self::EFFECTIVE_PRICE . ' ASC')->orderByDesc('published_at'),
-            'price_desc' => $query->orderByRaw(self::EFFECTIVE_PRICE . ' DESC')->orderByDesc('published_at'),
+            'price_asc' => $query->orderByRaw(self::EFFECTIVE_PRICE.' ASC')->orderByDesc('published_at'),
+            'price_desc' => $query->orderByRaw(self::EFFECTIVE_PRICE.' DESC')->orderByDesc('published_at'),
             default => $query->orderByDesc('published_at'),
         };
 
@@ -81,7 +83,9 @@ class CatalogService
 
     public function related(Course $course, int $limit = 3)
     {
-        if (! $course->category_id) return collect();
+        if (! $course->category_id) {
+            return collect();
+        }
 
         return $this->base()->where('category_id', $course->category_id)
             ->whereKeyNot($course->id)->orderByDesc('published_at')->limit($limit)->get();

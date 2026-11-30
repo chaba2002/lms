@@ -51,6 +51,14 @@
                                 {{ $lesson->is_published ? 'Imechapishwa' : 'Rasimu' }}
                             </button>
 
+                            @php($q = $lesson->quizzes->first())
+                            <a href="{{ $q
+                                    ? route($prefix . '.courses.quizzes.edit', [$module->course_id, $q->id])
+                                    : route($prefix . '.courses.quizzes.create', [$module->course_id, 'lesson' => $lesson->id]) }}"
+                               class="btn btn-sm">
+                                <i class="ti ti-clipboard-check me-1"></i>{{ $q ? 'Mtihani' : 'Ongeza mtihani' }}
+                            </a>
+
                             <button type="button" wire:click="deleteLesson({{ $lesson->id }})"
                                     wire:confirm="Futa somo hili?"
                                     class="btn btn-sm btn-icon btn-outline-danger"><i class="ti ti-trash"></i></button>
