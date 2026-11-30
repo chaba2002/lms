@@ -53,12 +53,13 @@ class QuizController extends Controller
     public function edit(Course $course, Quiz $quiz)
     {
         $this->authorize('update', $course);
+        abort_unless($quiz->course_id === $course->id, 404);
 
         return view('panels.quizzes.edit', [
             'course' => $course,
             'prefix' => $this->prefix(),
-            'quiz' => new Quiz(['pass_mark' => 70, 'is_required' => true, 'lesson_id' => request('lesson')]),
-         'lessons' => $course->lessons()->orderBy('sort_order')->pluck('title', 'id'),
+            'quiz' => $quiz->load('questions.options')->loadCount('attempts'),
+            'lessons' => $course->lessons()->orderBy('sort_order')->pluck('title', 'id'),
         ]);
     }
 
