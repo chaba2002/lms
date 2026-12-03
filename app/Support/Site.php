@@ -112,7 +112,7 @@ class Site
             'header_fg' => self::fg($header),
             'hero' => $hero,
             'hero_2' => $hero2,
-            'hero_fg' => self::fg($hero) === self::fg($hero2) ? self::fg($hero) : self::fg($hero),
+            'hero_fg' => self::fg(self::hex(self::mix(self::rgb($hero), self::rgb($hero2), 0.5))),
             'footer' => $footer,
             'footer_fg' => self::fg($footer),
         ];

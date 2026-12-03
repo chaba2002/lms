@@ -12,22 +12,22 @@
     <meta property="og:url" content="{{ url()->current() }}">
     @stack('meta')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-     @include('layouts.partials.theme')
+    @include('layouts.partials.theme')
 </head>
 <body class="d-flex flex-column min-vh-100">
 
 <header class="navbar navbar-expand-md site-header border-bottom d-print-none">
     <div class="container-xl">
+        <a href="{{ route('home') }}" class="navbar-brand fw-bold">{{ config('app.name') }}</a>
+
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#public-menu" aria-controls="public-menu"
                 aria-expanded="false" aria-label="Menu">
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <a href="{{ route('home') }}" class="navbar-brand fw-bold">{{ config('app.name') }}</a>
-
         <div class="collapse navbar-collapse" id="public-menu">
-            <ul class="navbar-nav me-auto">
+            <ul class="navbar-nav me-auto py-2 py-md-0">
                 @foreach([
                     ['home', 'Nyumbani', 'home'],
                     ['courses.index', 'Kozi', 'courses.*'],
@@ -41,16 +41,16 @@
                 @endforeach
             </ul>
 
-            <div class="d-flex gap-2 align-items-center">
+            <div class="d-flex flex-column flex-md-row gap-2 align-items-stretch align-items-md-center pb-3 pb-md-0">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="btn btn-primary btn-sm">Dashboard</a>
-                    <form method="POST" action="{{ route('logout') }}">
+                    <a href="{{ route('dashboard') }}" class="btn btn-primary btn-sm w-100 w-md-auto">Dashboard</a>
+                    <form method="POST" action="{{ route('logout') }}" class="w-100 w-md-auto">
                         @csrf
-                        <button class="btn btn-sm">Toka</button>
+                        <button class="btn btn-sm w-100 w-md-auto">Toka</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="btn btn-sm">Ingia</a>
-                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Jisajili</a>
+                    <a href="{{ route('login') }}" class="btn btn-sm w-100 w-md-auto">Ingia</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm w-100 w-md-auto">Jisajili</a>
                 @endauth
             </div>
         </div>

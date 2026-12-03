@@ -133,4 +133,18 @@ class Course extends Model implements HasMedia
     {
         return $this->status === CourseStatus::Published && (bool) $this->published_at?->isPast();
     }
+
+        public function hasDiscount(): bool
+    {
+        return ! $this->is_free
+            && $this->discount_price !== null
+            && $this->discount_price < $this->price;
+    }
+
+    public function discountPercent(): int
+    {
+        return $this->hasDiscount()
+            ? (int) round(100 - ($this->discount_price / $this->price * 100))
+            : 0;
+    }
 }
