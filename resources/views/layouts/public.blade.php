@@ -72,7 +72,7 @@
                 <div class="fw-bold fs-3 mb-2">{{ config('app.name') }}</div>
                 <p class="text-secondary mb-0">{{ config('lms.site.tagline') }}</p>
             </div>
-            <div class="col-6 col-md-3">
+            <div class="col-12 col-md-3">
                 <div class="fw-medium mb-2">Viungo</div>
                 <ul class="list-unstyled mb-0">
                     <li><a href="{{ route('courses.index') }}" class="text-secondary">Kozi zote</a></li>
@@ -82,7 +82,7 @@
                     <li><a href="{{ route('pages.privacy') }}" class="text-secondary">Sera ya faragha</a></li>
                 </ul>
             </div>
-            <div class="col-6 col-md-4">
+            <div class="col-12 col-md-4">
                 <div class="fw-medium mb-2">Wasiliana nasi</div>
                 <ul class="list-unstyled mb-0 text-secondary">
                     @if(config('lms.site.contact_phone'))

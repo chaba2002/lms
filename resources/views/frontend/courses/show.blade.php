@@ -23,14 +23,20 @@
                 <a href="{{ route('categories.show', $course->category) }}" class="text-white-50">{{ $course->category->name }}</a>
             @endif
         </nav>
-        <h1 class="mb-2">{{ $course->title }}</h1>
-        @if($course->short_description)<p class="lead mb-3">{{ $course->short_description }}</p>@endif
+       <h1 class="mb-2 text-white">{{ $course->title }}</h1>
+        @if($course->short_description)<p class="lead mb-3 text-white-50">{{ $course->short_description }}</p>@endif
         <div class="d-flex flex-wrap gap-3 small">
             <span><i class="ti ti-user me-1"></i>{{ $course->instructor->name }}</span>
             <span><i class="ti ti-chart-bar me-1"></i>{{ $course->level->label() }}</span>
             <span><i class="ti ti-language me-1"></i>{{ $course->language === 'sw' ? 'Kiswahili' : 'English' }}</span>
             <span><i class="ti ti-book me-1"></i>{{ $stats['lessons'] }} masomo</span>
+            @if(($stats['students'] ?? 0) > 0)
+                <li class="mb-1"><i class="ti ti-users me-2"></i>Wanafunzi {{ number_format($stats['students']) }} wamejiunga</li>
+            @endif
             @if($stats['minutes'] > 0)<span><i class="ti ti-clock me-1"></i>Dakika {{ $stats['minutes'] }}</span>@endif
+            @if(($stats['students'] ?? 0) > 0)
+                <span><i class="ti ti-users me-1"></i>Wanafunzi {{ number_format($stats['students']) }}</span>
+            @endif
         </div>
     </div>
 </div>
@@ -58,6 +64,26 @@
                     @endif
 
                     @include('frontend.courses._cta')
+@auth
+    @if(auth()->user()->hasRole('student'))
+        @php $inWishlist = auth()->user()->wishlist()->where('course_id', $course->id)->exists(); @endphp
+        <form method="POST" action="{{ route('student.wishlist.toggle', $course) }}"
+              class="position-absolute top-0 end-0 m-2">
+            @csrf
+            <button type="submit"
+                    class="btn btn-icon btn-white rounded-circle shadow-sm"
+                    title="{{ $inWishlist ? 'Imehifadhiwa' : 'Hifadhi' }}"
+                    aria-label="{{ $inWishlist ? 'Ondoa kwenye orodha' : 'Hifadhi kwenye orodha' }}">
+                <i class="ti ti-heart{{ $inWishlist ? '-filled' : '' }} fs-2 {{ $inWishlist ? 'text-red' : '' }}"></i>
+            </button>
+        </form>
+    @endif
+@else
+    <a href="{{ route('login') }}" class="btn btn-icon btn-white rounded-circle shadow-sm position-absolute top-0 end-0 m-2"
+       aria-label="Ingia ili uhifadhi">
+        <i class="ti ti-heart fs-2"></i>
+    </a>
+@endauth
 
                     <ul class="list-unstyled text-secondary small mt-4 mb-0">
                         <li class="mb-1"><i class="ti ti-book me-2"></i>{{ $stats['lessons'] }} masomo</li>

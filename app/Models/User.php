@@ -75,4 +75,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Enrollment::class);
     }
+
+    public function wishlist()
+    {
+        return $this->belongsToMany(Course::class, 'wishlists')->withTimestamps();
+    }
 }

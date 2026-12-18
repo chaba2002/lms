@@ -147,4 +147,9 @@ class Course extends Model implements HasMedia
             ? (int) round(100 - ($this->discount_price / $this->price * 100))
             : 0;
     }
+
+    public function wishlistedBy()
+    {
+        return $this->belongsToMany(User::class, 'wishlists')->withTimestamps();
+    }
 }

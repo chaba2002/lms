@@ -61,6 +61,7 @@ class CourseCatalogController extends Controller
             'stats' => [
                 'lessons' => $lessons->count(),
                 'minutes' => (int) ceil($lessons->sum('video_duration') / 60),
+                'students' => $course->enrollments()->where('status', '!=', 'cancelled')->count(),
             ],
             'related' => $catalog->related($course),
             'state' => $state,

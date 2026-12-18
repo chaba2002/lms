@@ -4,6 +4,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Auth\PhoneVerificationController;
 use App\Http\Controllers\Frontend;
+use App\Http\Controllers\Student\WishlistController;
 use App\Http\Controllers\Instructor;
 use App\Http\Controllers\Panel;
 use App\Http\Controllers\Payment;
@@ -275,6 +276,9 @@ Route::middleware(['auth', 'role:student'])
         Route::put('courses/{course}/review', [Student\ReviewController::class, 'store'])->name('reviews.store');
         Route::delete('courses/{course}/review', [Student\ReviewController::class, 'destroy'])->name('reviews.destroy');
         Route::get('resources/{resource}', Student\LessonResourceDownloadController::class)->name('resources.download');
+
+        Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+        Route::post('/courses/{course}/wishlist', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
 
         Route::get('profile', [AccountController::class, 'edit'])->name('profile.edit');
         Route::put('profile', [AccountController::class, 'update'])->name('profile.update');
