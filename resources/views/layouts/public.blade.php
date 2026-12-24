@@ -30,7 +30,7 @@
             <ul class="navbar-nav me-auto py-2 py-md-0">
                 @foreach([
                     ['home', 'Nyumbani', 'home'],
-                    ['courses.index', 'Kozi', 'courses.*'],
+                    ['courses.index', 'Mafunzo', 'courses.*'],
                     ['pages.about', 'Kuhusu sisi', 'pages.about'],
                     ['contact.show', 'Wasiliana', 'contact.*'],
                 ] as [$route, $label, $match])
@@ -41,21 +41,22 @@
                 @endforeach
             </ul>
 
-            <div class="d-flex flex-column flex-md-row gap-2 align-items-stretch align-items-md-center pb-3 pb-md-0">
+            <div class="d-flex flex-row flex-wrap gap-2 align-items-center justify-content-start pb-3 pb-md-0">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="btn btn-primary btn-sm w-100 w-md-auto">Dashboard</a>
-                    <form method="POST" action="{{ route('logout') }}" class="w-100 w-md-auto">
+                    <a href="{{ route('dashboard') }}" class="btn btn-primary btn-sm py-1 px-3 w-auto">Dashboard</a>
+                    <form method="POST" action="{{ route('logout') }}" class="w-auto m-0">
                         @csrf
-                        <button class="btn btn-sm w-100 w-md-auto">Toka</button>
+                        <button class="btn btn-sm py-1 px-3 w-auto">Toka</button>
                     </form>
                 @else
-                    <a href="{{ route('login') }}" class="btn btn-sm w-100 w-md-auto">Ingia</a>
-                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm w-100 w-md-auto">Jisajili</a>
+                    <a href="{{ route('login') }}" class="btn btn-sm py-1 px-3 w-auto">Ingia</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm py-1 px-3 w-auto">Jisajili</a>
                 @endauth
             </div>
         </div>
     </div>
 </header>
+
 
 <main class="flex-fill">
     @if(session()->hasAny(['status', 'warning', 'error']))
@@ -68,14 +69,14 @@
 <footer class="footer site-footer border-top py-4 mt-5 d-print-none">
     <div class="container-xl">
         <div class="row g-4">
-            <div class="col-md-5">
+            <div class="col-12 col-md-5">
                 <div class="fw-bold fs-3 mb-2">{{ config('app.name') }}</div>
                 <p class="text-secondary mb-0">{{ config('lms.site.tagline') }}</p>
             </div>
             <div class="col-12 col-md-3">
                 <div class="fw-medium mb-2">Viungo</div>
                 <ul class="list-unstyled mb-0">
-                    <li><a href="{{ route('courses.index') }}" class="text-secondary">Kozi zote</a></li>
+                    <li><a href="{{ route('courses.index') }}" class="text-secondary">Mafunzo yote</a></li>
                     <li><a href="{{ route('pages.about') }}" class="text-secondary">Kuhusu sisi</a></li>
                     <li><a href="{{ route('certificates.verify') }}" class="text-secondary">Hakiki cheti</a></li>
                     <li><a href="{{ route('pages.terms') }}" class="text-secondary">Masharti ya matumizi</a></li>
@@ -94,13 +95,20 @@
                     @if(config('lms.site.address'))
                         <li><i class="ti ti-map-pin me-1"></i>{{ config('lms.site.address') }}</li>
                     @endif
-                    <li><a href="{{ route('contact.show') }}">Tuandikie ujumbe</a></li>
+                    <li>
+                        <a href="{{ route('contact.show') }}" class="d-inline-flex align-items-center">
+                            <i class="ti ti-brand-telegram me-1"></i>Tuandikie ujumbe
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
-        <div class="text-secondary small mt-4">&copy; {{ date('Y') }} {{ config('app.name') }}. Haki zote zimehifadhiwa.</div>
+        <div class="text-secondary small mt-4 border-top pt-3 text-center">
+            &copy; {{ date('Y') }} {{ config('app.name') }}. Haki zote zimehifadhiwa.
+        </div>
     </div>
 </footer>
+
 @stack('scripts')
 </body>
 </html>

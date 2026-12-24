@@ -23,7 +23,7 @@
         </div>
     @empty
         <div class="col-12"><div class="card"><div class="card-body text-center text-secondary py-5">
-            Bado huna cheti. Kamilisha masomo yote na mitihani ya kozi ili ukipate.
+            Bado huna cheti. Kamilisha masomo yote na mitihani ya Mafunzo ili ukipate.
         </div></div></div>
     @endforelse
 </div>

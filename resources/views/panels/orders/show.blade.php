@@ -21,7 +21,7 @@
         <dl class="row mb-0">
             <dt class="col-5">Namba ya risiti</dt><dd class="col-7">{{ $order->reference }}</dd>
             <dt class="col-5">Mteja</dt><dd class="col-7">{{ $order->user->name }}</dd>
-            <dt class="col-5">Kozi</dt><dd class="col-7">{{ $order->course_title }}</dd>
+            <dt class="col-5">Mafunzo</dt><dd class="col-7">{{ $order->course_title }}</dd>
             <dt class="col-5">Kiasi</dt><dd class="col-7 fw-bold">TSh {{ number_format($order->amount) }}</dd>
             <dt class="col-5">Tarehe ya oda</dt><dd class="col-7">{{ $order->created_at->format('d/m/Y H:i') }}</dd>
             @if($order->paid_at)

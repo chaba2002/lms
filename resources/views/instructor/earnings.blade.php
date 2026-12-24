@@ -33,11 +33,11 @@
 @php($labels = ['available' => 'Inapatikana', 'requested' => 'Imeombwa', 'paid' => 'Imelipwa', 'reversed' => 'Imerudishwa'])
 
 <div class="card">
-    <div class="card-header"><h3 class="card-title">Waliolipia kozi zako</h3></div>
+    <div class="card-header"><h3 class="card-title">Waliolipia Mafunzo yako</h3></div>
     <div class="table-responsive">
         <table class="table card-table table-vcenter">
             <thead><tr>
-                <th>Tarehe</th><th>Mwanafunzi</th><th>Kozi</th><th>Bei</th><th>Makato</th><th>Mapato yako</th><th>Hali</th>
+                <th>Tarehe</th><th>Mwanafunzi</th><th>Mafunzo</th><th>Bei</th><th>Makato</th><th>Mapato yako</th><th>Hali</th>
             </tr></thead>
             <tbody>
             @forelse($sales as $s)

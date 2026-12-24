@@ -29,7 +29,7 @@
         @endforeach
     </div>
 
-    <a href="{{ route('courses.index') }}" class="btn btn-primary">Tazama kozi</a>
+    <a href="{{ route('courses.index') }}" class="btn btn-primary">Tazama Mafunzo</a>
     <a href="{{ route('contact.show') }}" class="btn">Wasiliana nasi</a>
 </div>
 @endsection

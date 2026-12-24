@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="row row-deck row-cards">
-    <div class="col-sm-6 col-lg-4"><x-stat-card label="Kozi zangu" :value="$stats['total']" icon="books" /></div>
+    <div class="col-sm-6 col-lg-4"><x-stat-card label="Mafunzo zangu" :value="$stats['total']" icon="books" /></div>
     <div class="col-sm-6 col-lg-4"><x-stat-card label="Zinazoendelea" :value="$stats['inProgress']" icon="player-play" color="orange" /></div>
     <div class="col-sm-6 col-lg-4"><x-stat-card label="Zilizokamilika" :value="$stats['completed']" icon="circle-check" color="green" /></div>
 
@@ -33,7 +33,7 @@
         </div>
     @endif
 
-    <div class="col-12"><h3 class="mb-0 mt-2">Kozi zangu</h3></div>
+    <div class="col-12"><h3 class="mb-0 mt-2">Mafunzo yangu</h3></div>
 
     @forelse($items as $item)
         <div class="col-md-6 col-lg-4">
@@ -43,7 +43,7 @@
     @empty
         <div class="col-12">
             <div class="card"><div class="card-body text-center text-secondary py-5">
-                Bado hujajiunga na kozi yoyote.
+                Bado hujajiunga na Mafunzo yoyote.
             </div></div>
         </div>
     @endforelse
@@ -51,8 +51,8 @@
 
 @if($suggested->isNotEmpty())
     <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
-        <h3 class="mb-0">Kozi za kujiunga nazo</h3>
-        <a href="{{ route('courses.index') }}">Tazama zote <i class="ti ti-arrow-right"></i></a>
+        <h3 class="mb-0">Mafunzo ya kujiunga nayo</h3>
+        <a href="{{ route('courses.index') }}">Tazama Yote <i class="ti ti-arrow-right"></i></a>
     </div>
     <div class="row g-3">
         @foreach($suggested as $course)

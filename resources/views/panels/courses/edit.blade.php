@@ -1,5 +1,5 @@
 @extends('layouts.panel')
-@section('title', 'Hariri kozi')
+@section('title', 'Hariri Mafunzo')
 
 @section('actions')
     <a href="{{ route($prefix . '.courses.builder', $course) }}" class="btn btn-primary">

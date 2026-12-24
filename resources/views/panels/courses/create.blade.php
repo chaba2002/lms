@@ -1,5 +1,5 @@
 @extends('layouts.panel')
-@section('title', 'Kozi mpya')
+@section('title', 'Mafunzo mapya')
 
 @section('actions')
     <a href="{{ route($prefix . '.courses.index') }}" class="btn"><i class="ti ti-arrow-left me-1"></i> Rudi</a>
@@ -10,7 +10,7 @@
     @csrf
     @include('panels.courses._form')
     <div class="mt-3 text-end">
-        <button class="btn btn-primary">Tengeneza kozi</button>
+        <button class="btn btn-primary">Tengeneza Mafunzo</button>
     </div>
 </form>
 @endsection

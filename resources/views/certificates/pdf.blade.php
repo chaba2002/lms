@@ -21,7 +21,7 @@
     <h1>CHETI CHA KUMALIZA</h1>
     <p class="muted">Tunathibitisha kwamba</p>
     <div class="name">{{ $certificate->student_name }}</div>
-    <p class="muted">amekamilisha kwa mafanikio kozi ya</p>
+    <p class="muted">amekamilisha kwa mafanikio Mafunzo ya</p>
     <div class="course">{{ $certificate->course_title }}</div>
     <p>Imetolewa tarehe {{ $certificate->issued_at->format('d/m/Y') }}</p>
 

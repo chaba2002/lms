@@ -13,7 +13,7 @@
     <header class="navbar navbar-expand-md d-print-none border-bottom">
         <div class="container-fluid">
             <a href="{{ route('student.courses.index') }}" class="btn btn-sm">
-                <i class="ti ti-arrow-left me-1"></i> Kozi zangu
+                <i class="ti ti-arrow-left me-1"></i> Mafunzo Yangu
             </a>
             <div class="navbar-brand mx-3 text-truncate">@yield('course_title')</div>
             <div class="ms-auto d-flex align-items-center gap-2" style="min-width: 12rem">

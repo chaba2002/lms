@@ -23,7 +23,7 @@
             <h2 class="text-success">Cheti ni halali</h2>
             <dl class="row text-start mt-3 mb-0">
                 <dt class="col-5">Mwanafunzi</dt><dd class="col-7">{{ $certificate->student_name }}</dd>
-                <dt class="col-5">Kozi</dt><dd class="col-7">{{ $certificate->course_title }}</dd>
+                <dt class="col-5">Mafunzo</dt><dd class="col-7">{{ $certificate->course_title }}</dd>
                 <dt class="col-5">Tarehe</dt><dd class="col-7">{{ $certificate->issued_at->format('d/m/Y') }}</dd>
                 <dt class="col-5">Namba</dt><dd class="col-7">{{ $certificate->certificate_number }}</dd>
             </dl>

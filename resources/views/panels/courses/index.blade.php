@@ -1,10 +1,10 @@
 @extends('layouts.panel')
-@section('title', 'Kozi')
+@section('title', 'Mafunzo')
 
 @section('actions')
     @can('create', \App\Models\Course::class)
         <a href="{{ route($prefix . '.courses.create') }}" class="btn btn-primary">
-            <i class="ti ti-plus me-1"></i> Kozi mpya
+            <i class="ti ti-plus me-1"></i> Mafunzo mapya
         </a>
     @endcan
 @endsection
@@ -14,7 +14,7 @@
     <div class="card-body">
         <div class="row g-2">
             <div class="col-md-4">
-                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Tafuta kozi...">
+                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Tafuta Mafunzo...">
             </div>
             <div class="col-md-3">
                 <select name="status" class="form-select">
@@ -42,7 +42,7 @@
         <table class="table table-vcenter card-table">
             <thead>
                 <tr>
-                    <th>Kozi</th><th>Kundi</th>
+                    <th>Mafunzo</th><th>Kundi</th>
                     @if(auth()->user()->isAdmin())<th>Mwalimu</th>@endif
                     <th>Bei</th><th>Hali</th><th class="w-1"></th>
                 </tr>
@@ -81,7 +81,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="6" class="text-center text-secondary py-4">Hakuna kozi zilizopatikana.</td></tr>
+                <tr><td colspan="6" class="text-center text-secondary py-4">Hakuna Mafunzo yaliyopatikana.</td></tr>
             @endforelse
             </tbody>
         </table>

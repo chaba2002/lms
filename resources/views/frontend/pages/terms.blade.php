@@ -12,8 +12,8 @@
     <h2 class="h3 mt-4">2. Akaunti</h2>
     <p>Unawajibika kutunza nenosiri lako na kutoa taarifa sahihi. Akaunti ni ya mtu mmoja; hairuhusiwi kuishirikisha wengine.</p>
 
-    <h2 class="h3 mt-4">3. Malipo na ufikiaji wa kozi</h2>
-    <p>Ukilipia kozi unapata ufikiaji kwa muda ulioonyeshwa kwenye ukurasa wa kozi. {{-- BADILISHA: eleza sera ya kurudisha pesa (refund) kwa uwazi. --}}</p>
+    <h2 class="h3 mt-4">3. Malipo na ufikiaji wa Mafunzo</h2>
+    <p>Ukilipia mafunzo unapata ufikiaji kwa muda ulioonyeshwa kwenye ukurasa wa mafunzo. {{-- BADILISHA: eleza sera ya kurudisha pesa (refund) kwa uwazi. --}}</p>
 
     <h2 class="h3 mt-4">4. Haki miliki ya maudhui</h2>
     <p>Video, maandishi, nyaraka na maudhui mengine ni mali ya {{ config('app.name') }} au walimu wake. Ni kwa matumizi yako binafsi pekee. Hairuhusiwi kunakili, kusambaza, kuuza au kuchapisha tena bila ruhusa ya maandishi.</p>

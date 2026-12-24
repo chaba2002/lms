@@ -1,11 +1,11 @@
 @extends('layouts.panel')
-@section('title', 'Gundua kozi')
+@section('title', 'Gundua Mafunzo')
 
 @section('content')
 <form method="GET" action="{{ route('student.catalog.index') }}" class="card card-body mb-3">
     <div class="row g-2">
         <div class="col-md-5">
-            <input type="search" name="q" class="form-control" placeholder="Tafuta kozi..." value="{{ request('q') }}">
+            <input type="search" name="q" class="form-control" placeholder="Tafuta Mafunzo..." value="{{ request('q') }}">
         </div>
         <div class="col-md-3">
             <select name="category" class="form-select">
@@ -41,7 +41,7 @@
     @empty
         <div class="col-12">
             <div class="card"><div class="card-body text-center text-secondary py-5">
-                Hakuna kozi zilizopatikana. <a href="{{ route('student.catalog.index') }}">Futa vichujio</a>
+                Hakuna Mafunzo yaliyopatikana. <a href="{{ route('student.catalog.index') }}">Futa vichujio</a>
             </div></div>
         </div>
     @endforelse

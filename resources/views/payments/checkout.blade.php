@@ -3,7 +3,6 @@
 
 @section('content')
 <div class="container-xl py-4" style="max-width: 56rem">
-    <h1 class="mb-4">Lipia kozi</h1>
 
     <div class="row g-4">
         <div class="col-md-6">
@@ -25,13 +24,13 @@
                 @csrf
                 
                 <div class="card-body">
-                    <x-form-input name="phone" type="tel" label="NAMBA YA SIMU YA MALIPO" :required="true"
+                    <x-form-input name="phone" type="tel" label="WEKA NAMBA YA SIMU YA MALIPO" :required="true"
                         :value="$phone" placeholder="0712 345 678"
                         hint="M-Pesa, Tigo Pesa, Airtel Money au HaloPesa. Utapata ujumbe kwenye simu kuweka PIN." />
                     <ol class="text-secondary small ps-3 mb-0">
                         <li>Bonyeza "LIPA".</li>
                         <li>Angalia simu yako, utaona ombi la malipo.</li>
-                        <li>Weka PIN ili kuthibitisha. Kozi inafunguka papo hapo.</li>
+                        <li>Weka PIN ili kuthibitisha. Mafunzo yanafunguka papo hapo.</li>
                     </ol>
                 </div>
                 <div class="card-footer">

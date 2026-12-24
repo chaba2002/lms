@@ -37,7 +37,7 @@
         <div class="card-header"><h3 class="card-title">Viungo vyako vya kusambaza (code: {{ $code }})</h3></div>
         <div class="table-responsive">
             <table class="table card-table table-vcenter">
-                <thead><tr><th>Kozi</th><th>Bei</th><th>Commission</th><th>Kiungo</th></tr></thead>
+                <thead><tr><th>Mafunzo</th><th>Bei</th><th>Commission</th><th>Kiungo</th></tr></thead>
                 <tbody>
                 @forelse($courses as $c)
                     @php($pct = (float) ($c->affiliate_percent ?? $default))
@@ -69,7 +69,7 @@
         <div class="card-header"><h3 class="card-title">Mauzo yako</h3></div>
         <div class="table-responsive">
             <table class="table card-table table-vcenter">
-                <thead><tr><th>Tarehe</th><th>Mteja</th><th>Kozi</th><th>Bei</th><th>Commission</th><th>Hali</th></tr></thead>
+                <thead><tr><th>Tarehe</th><th>Mteja</th><th>Mafunzo</th><th>Bei</th><th>Commission</th><th>Hali</th></tr></thead>
                 <tbody>
                 @forelse($commissions as $m)
                     <tr>

@@ -25,15 +25,15 @@
     @elseif($lesson->content_type === \App\Enums\LessonType::Text)
         <div class="card mb-4"><div class="card-body markdown">{!! $lesson->text_content !!}</div></div>
     @else
-        <div class="alert alert-info">Nyaraka za somo hili zinapatikana kwa wanafunzi waliojiunga na kozi.</div>
+        <div class="alert alert-info">Nyaraka za somo hili zinapatikana kwa wanafunzi waliojiunga na Mafunzo.</div>
     @endif
 
     <div class="card"><div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
-            <div class="fw-bold">Umependa? Endelea na kozi nzima.</div>
+            <div class="fw-bold">Umependa? Endelea na Mafunzo Yote.</div>
             <div class="text-secondary small">{{ $course->priceLabel() }}</div>
         </div>
-        <a href="{{ route('courses.show', $course) }}" class="btn btn-primary">Tazama kozi</a>
+        <a href="{{ route('courses.show', $course) }}" class="btn btn-primary">Tazama Mafunzo</a>
     </div></div>
 </div>
 @endsection

@@ -7,7 +7,7 @@
     <p class="text-secondary">Yamesasishwa: {{ date('d/m/Y') }}</p>
 
     <h2 class="h3 mt-4">1. Taarifa tunazokusanya</h2>
-    <p>Jina, namba ya simu, barua pepe (hiari), nenosiri (linahifadhiwa kwa njia iliyosimbwa), kozi ulizojiunga nazo, maendeleo yako ya masomo, taarifa za malipo (kupitia mtoa huduma wa malipo) na ujumbe unaotutumia.</p>
+    <p>Jina, namba ya simu, barua pepe (hiari), nenosiri (linahifadhiwa kwa njia iliyosimbwa), Mafunzo uliyojiunga nayo, maendeleo yako ya masomo, taarifa za malipo (kupitia mtoa huduma wa malipo) na ujumbe unaotutumia.</p>
 
     <h2 class="h3 mt-4">2. Tunazitumiaje</h2>
     <p>Kukupa huduma, kuthibitisha namba yako ya simu, kuchakata malipo, kukuonyesha maendeleo yako, kukujibu, na kulinda mfumo dhidi ya matumizi mabaya.</p>

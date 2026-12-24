@@ -5,7 +5,7 @@
 <div class="card">
     <div class="table-responsive">
         <table class="table table-vcenter card-table">
-            <thead><tr><th>Risiti</th><th>Kozi</th><th>Kiasi</th><th>Hali</th><th>Tarehe</th><th class="w-1"></th></tr></thead>
+            <thead><tr><th>Risiti</th><th>Mafunzo</th><th>Kiasi</th><th>Hali</th><th>Tarehe</th><th class="w-1"></th></tr></thead>
             <tbody>
             @forelse($orders as $order)
                 <tr>

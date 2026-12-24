@@ -1,6 +1,6 @@
 @if($courses->isEmpty())
     <div class="card"><div class="card-body text-center text-secondary py-5">
-        Hakuna kozi zilizopatikana. Jaribu kubadilisha utafutaji wako.
+        Hakuna Mafunzo yaliyopatikana. Jaribu kubadilisha utafutaji wako.
     </div></div>
 @else
     <div class="row g-3">

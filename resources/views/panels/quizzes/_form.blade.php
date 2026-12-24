@@ -3,7 +3,7 @@
     <div class="mb-3">
     <label class="form-label">Mtihani huu ni wa somo gani?</label>
     <select name="lesson_id" class="form-select">
-        <option value="">Mtihani wa mwisho wa kozi (si wa somo)</option>
+        <option value="">Mtihani wa mwisho wa Mafunzo (si wa somo)</option>
         @foreach($lessons as $id => $title)
             <option value="{{ $id }}" @selected(old('lesson_id', $quiz->lesson_id) == $id)>{{ $title }}</option>
         @endforeach

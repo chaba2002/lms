@@ -1,5 +1,5 @@
 @extends('layouts.panel')
-@section('title', 'Kozi zangu')
+@section('title', 'Mafunzo Yangu')
 
 @section('content')
 <div class="row row-cards">
@@ -31,7 +31,7 @@
     @empty
         <div class="col-12">
             <div class="card"><div class="card-body text-center text-secondary py-5">
-                Bado hujajiunga na kozi yoyote.
+                Bado hujajiunga na Mafunzo yoyote.
             </div></div>
         </div>
     @endforelse

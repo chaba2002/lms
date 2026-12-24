@@ -43,7 +43,7 @@
                     :options="['sw' => 'Kiswahili', 'en' => 'English']" :selected="$course->language ?? 'sw'" />
                 <x-form-input name="duration_minutes" type="number" min="0" label="Muda wa kozi (dakika)"
                     :value="$course->duration_minutes ?? 0" />
-                <x-form-input name="access_days" type="number" min="1" label="Siku za kufikia kozi"
+                <x-form-input name="access_days" type="number" min="1" label="Siku za kufikia Mafunzo"
                     :value="$course->access_days" hint="Acha tupu = maisha yote." />
             </div>
         </div>
@@ -55,7 +55,7 @@
                 <label class="form-check form-switch mb-3">
                     <input type="checkbox" class="form-check-input" name="is_free" value="1" id="is_free"
                            @checked(old('is_free', $course->is_free))>
-                    <span class="form-check-label">Kozi ni bure</span>
+                    <span class="form-check-label">Mafunzo ni bure</span>
                 </label>
                 <div id="price-fields">
                     <x-form-input name="price" type="number" min="0" label="Bei (TSh)" :value="$course->price ?? 0" />
@@ -65,7 +65,7 @@
                 @if(auth()->user()->isAdmin())
     <x-form-input name="affiliate_percent" type="number" step="0.01" min="0" max="90"
                   label="Commission ya affiliate (%)" :value="$course->affiliate_percent" />
-    <small class="form-hint">Acha tupu = asilimia ya kawaida ({{ config('lms.affiliate.default_percent', 10) }}%). Weka 0 kuzima affiliate kwenye kozi hii.</small>
+    <small class="form-hint">Acha tupu = asilimia ya kawaida ({{ config('lms.affiliate.default_percent', 10) }}%). Weka 0 kuzima affiliate kwenye Mafunzo haya.</small>
 @endif
                 <hr>
                     <input type="hidden" name="certificate_enabled" value="0">

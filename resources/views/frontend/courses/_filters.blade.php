@@ -2,7 +2,7 @@
     <div class="card-body">
         <div class="row g-2">
             <div class="col-12 col-md">
-                <input type="search" name="q" value="{{ request('q') }}" class="form-control" placeholder="Tafuta kozi...">
+                <input type="search" name="q" value="{{ request('q') }}" class="form-control" placeholder="Tafuta Mafunzo...">
             </div>
 
             @if(! empty($categories))

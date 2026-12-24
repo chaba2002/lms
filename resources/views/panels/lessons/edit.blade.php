@@ -105,7 +105,7 @@
                 <button class="btn">Weka</button>
                 @error('url')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
-            <small class="form-hint">Tahadhari: link ya YouTube haina ulinzi, mwenye link anaweza kuishiriki. Kwa kozi za kulipia, tumia upakiaji.</small>
+            <small class="form-hint">Tahadhari: link ya YouTube haina ulinzi, mwenye link anaweza kuishiriki. Kwa Mafunzo za kulipia, tumia upakiaji.</small>
         </form>
     </div>
 </div>

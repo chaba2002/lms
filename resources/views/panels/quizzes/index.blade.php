@@ -3,7 +3,7 @@
 
 @section('actions')
     <a href="{{ route($prefix . '.courses.quizzes.create', $course) }}" class="btn btn-primary"><i class="ti ti-plus me-1"></i> Mtihani mpya</a>
-    <a href="{{ route($prefix . '.courses.edit', $course) }}" class="btn"><i class="ti ti-arrow-left me-1"></i> Rudi kwenye kozi</a>
+    <a href="{{ route($prefix . '.courses.edit', $course) }}" class="btn"><i class="ti ti-arrow-left me-1"></i> Rudi kwenye Mafunzo</a>
 @endsection
 
 @section('content')

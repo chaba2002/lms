@@ -168,7 +168,7 @@
 
         @if($canReview)
             <div class="card mt-3">
-                <div class="card-header"><h3 class="card-title">{{ $review ? 'Maoni yako' : 'Toa maoni kuhusu kozi' }}</h3></div>
+                <div class="card-header"><h3 class="card-title">{{ $review ? 'Maoni yako' : 'Toa maoni kuhusu Mafunzo' }}</h3></div>
                 <form method="POST" action="{{ route('student.reviews.store', $course) }}" class="card-body">
                     @csrf
                     @method('PUT')

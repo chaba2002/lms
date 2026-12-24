@@ -10,14 +10,14 @@
 @section('content')
 @unless($isPublic)
     <div class="alert alert-warning rounded-0 mb-0 text-center">
-        Kozi hii haijachapishwa. Unaiona kwa sababu una ruhusa ya kuihariri; wageni hawaioni.
+        Mafunzo haya hayajachapishwa. Unayaona kwa sababu una ruhusa ya kuihariri; wageni hawaioni.
     </div>
 @endunless
 
 <div class="py-4 bg-dark text-white">
     <div class="container-xl">
         <nav class="small mb-2">
-            <a href="{{ route('courses.index') }}" class="text-white-50">Kozi</a>
+            <a href="{{ route('courses.index') }}" class="text-white-50">Mafunzo</a>
             @if($course->category)
                 <span class="text-white-50">/</span>
                 <a href="{{ route('categories.show', $course->category) }}" class="text-white-50">{{ $course->category->name }}</a>
@@ -99,7 +99,7 @@
         <div class="col-lg-8">
             @if($course->description)
                 <div class="card mb-4">
-                    <div class="card-header"><h2 class="card-title">Kuhusu kozi hii</h2></div>
+                    <div class="card-header"><h2 class="card-title">Kuhusu Mafunzo haya</h2></div>
                     {{-- Maelezo yamesafishwa na Purifier wakati wa kuhifadhi --}}
                     <div class="card-body markdown">{!! $course->description !!}</div>
                 </div>
@@ -156,7 +156,7 @@
     </div>
 
     @if($related->isNotEmpty())
-        <h2 class="mt-5 mb-3">Kozi zinazofanana</h2>
+        <h2 class="mt-5 mb-3">Mafunzo yanayofanana</h2>
         <div class="row g-3">
             @foreach($related as $item)
                 <div class="col-sm-6 col-lg-4"><x-course-card :course="$item" /></div>

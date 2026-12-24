@@ -42,7 +42,7 @@
             @empty
                 <tr>
                     <td colspan="6" class="text-center text-secondary py-4">
-                        Hujalipia kozi yoyote bado. <a href="{{ route('courses.index') }}">Tazama kozi</a>
+                        Hujalipia Mafunzo yoyote bado. <a href="{{ route('courses.index') }}">Tazama Mafunzo</a>
                     </td>
                 </tr>
             @endforelse
