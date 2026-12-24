@@ -2,24 +2,34 @@
 
 @section('content')
 <section class="py-5 site-hero">
-    <div class="container-xl py-3">
-        <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-                <h1 class="fw-bold mb-3 text-lg-nowrap" style="font-size: clamp(1.75rem, 3.2vw, 2.75rem); line-height: 1.2;">
-                    {{ config('lms.site.tagline') }}
-                </h1>
-                <p class="lead text-secondary mb-4">{{ \App\Support\Site::get('hero_subtitle') }}</p>
+    <div class="row align-items-center g-4">
+    <div class="col-lg-8">
+        <h1 class="fw-bold mb-3 hero-title"
+            style="font-size: clamp(1.5rem, 2.7vw, 2.35rem); line-height: 1.2;">
+            {{ config('lms.site.tagline') }}
+        </h1>
+        <p class="lead text-secondary mb-4">{{ \App\Support\Site::get('hero_subtitle') }}</p>
+        <form action="{{ route('courses.index') }}" method="GET" class="input-group input-group-lg mb-3" style="max-width: 32rem">
+            <input type="search" name="q" class="form-control" placeholder="Unataka kujifunza nini?">
+            <button class="btn btn-primary">Tafuta</button>
+        </form>
+        <a href="{{ route('courses.index') }}" class="btn btn-outline-primary">Tazama Mafunzo yote</a>
+    </div>
+    <div class="col-lg-4 d-none d-lg-block text-center">
+        <i class="ti ti-school text-primary" style="font-size: 8.5rem"></i>
+    </div>
+</div>
 
-                <form action="{{ route('courses.index') }}" method="GET" class="input-group input-group-lg mb-3" style="max-width: 32rem">
-                    <input type="search" name="q" class="form-control" placeholder="Unataka kujifunza nini?">
-                    <button class="btn btn-primary">Tafuta</button>
-                </form>
-                <a href="{{ route('courses.index') }}" class="btn btn-outline-primary">Tazama Mafunzo yote</a>
-            </div>
-            <div class="col-lg-5 d-none d-lg-block text-center">
-                <i class="ti ti-school text-primary" style="font-size: 9rem"></i>
-            </div>
-        </div>
+@push('styles')
+<style>
+    @media (min-width: 992px) {
+        .hero-title {
+            white-space: nowrap;
+        }
+    }
+</style>
+@endpush
+
     </div>
 </section>
 
